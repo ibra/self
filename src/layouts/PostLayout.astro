@@ -12,6 +12,7 @@ const isPoetry = frontmatter.tags?.includes("poetry");
 const section = isPoetry ? "poetry" : "notes";
 
 const description = frontmatter.description ?? excerpt(rawContent());
+const image = `/og${Astro.url.pathname.replace(/\/$/, "")}.png`;
 
 const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`);
 ---
@@ -20,6 +21,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
   title={`${frontmatter.title} ~ ibrahim hisham`}
   description={description}
   date={new Date(frontmatter.date).toISOString()}
+  image={image}
 >
   <Container class="overflow-x-auto">
     <Nav />

@@ -3,12 +3,14 @@ interface Props {
   title: string;
   description?: string;
   date?: string;
+  image?: string;
 }
 
 const {
   title,
   description = "ibrahim hisham. independent game developer and software engineer from lahore. writing long and short things sometimes.",
   date,
+  image,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -49,10 +51,21 @@ const person = {
   <meta property="og:url" content={canonical} />
   <meta
     property="og:image"
-    content="https://avatars.githubusercontent.com/u/61324615?v=4"
+    content={image
+      ? new URL(image, Astro.site)
+      : "https://avatars.githubusercontent.com/u/61324615?v=4"}
   />
+  {
+    image && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+      </>
+    )
+  }
   {date && <meta property="article:published_time" content={date} />}
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
   {
     isHome && (
       <script type="application/ld+json" set:html={JSON.stringify(person)} />
