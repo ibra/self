@@ -11,8 +11,6 @@ import { excerpt } from "../lib/excerpt.js";
 
 const isPoetry = frontmatter.tags?.includes("poetry");
 const review = frontmatter.review;
-const host = review?.url ? new URL(review.url).hostname.replace(/^www\./, "") : "";
-const reviewSource = host.includes("boxd") ? "letterboxd" : host;
 const section = isPoetry ? "poetry" : "notes";
 
 const description = frontmatter.description ?? excerpt(rawContent());
@@ -64,7 +62,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
       </div>
     )}
     {review && (
-      <ul class="text-slate-400 antialiased text-base animate-fade stagger-200 grid grid-cols-3 gap-x-6 mb-8">
+      <ul class="text-slate-400 antialiased text-base animate-fade stagger-200 flex gap-x-12 mb-8">
         {review.year && (
           <li>
             released <br />
@@ -75,14 +73,6 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
           <li>
             rating <br />
             <Rating value={review.rating} />
-          </li>
-        )}
-        {review.url && (
-          <li>
-            logged <br />
-            <a href={review.url} target="_blank" rel="noreferrer" class="text-slate-200 hover:text-slate-400">
-              {reviewSource}
-            </a>
           </li>
         )}
       </ul>
