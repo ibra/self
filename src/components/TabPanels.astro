@@ -69,6 +69,7 @@ const { items, defaultIndex = 0, syncHash = false } = Astro.props;
       panels.forEach((panel, i) => {
         panel.style.opacity = i === index ? "1" : "0";
         panel.style.pointerEvents = i === index ? "auto" : "none";
+        panel.inert = i !== index;
       });
 
       fitHeight();

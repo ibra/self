@@ -1,6 +1,7 @@
 ---
 import StarField from "@components/StarField.astro";
 import Head from "@components/Head.astro";
+import KeyboardNav from "@components/KeyboardNav.astro";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 import "../styles/global.css";
@@ -21,6 +22,7 @@ const { title, description, date, image, centered = false } = Astro.props;
 
   <body class="bg-[#050505]">
     <StarField />
+    <KeyboardNav />
     <div
       class={`flex min-h-screen justify-center px-4 lg:px-8 ${
         centered ? "items-center py-16" : "items-start pt-4 pb-16 md:pt-[15vh]"

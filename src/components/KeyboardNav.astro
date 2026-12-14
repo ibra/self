@@ -1,0 +1,50 @@
+<script>
+  const vertical: Record<string, number> = { j: 1, k: -1 };
+  const horizontal: Record<string, number> = { h: -1, l: 1 };
+
+  function items() {
+    return Array.from(
+      document.querySelectorAll<HTMLElement>("[data-key-item]")
+    ).filter((el) => !el.closest("[inert]"));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("input, textarea, select, [contenteditable]")) return;
+
+    if (e.key in vertical) {
+      const list = items();
+      if (!list.length) return;
+      e.preventDefault();
+      const at = list.indexOf(document.activeElement as HTMLElement);
+      const next =
+        at === -1
+          ? vertical[e.key] > 0 ? 0 : list.length - 1
+          : Math.min(list.length - 1, Math.max(0, at + vertical[e.key]));
+      list[next].focus({ preventScroll: true });
+      list[next].scrollIntoView({ block: "nearest" });
+      return;
+    }
+
+    if (e.key in horizontal) {
+      const tabs = Array.from(document.querySelectorAll<HTMLElement>(".tab-btn"));
+      if (tabs.length) {
+        const at = tabs.findIndex((tab) => tab.classList.contains("border-white"));
+        const tab = tabs[at + horizontal[e.key]];
+        if (!tab) return;
+        e.preventDefault();
+        (document.activeElement as HTMLElement | null)?.blur();
+        tab.click();
+        return;
+      }
+      if (e.key === "h") {
+        const back = document.querySelector<HTMLElement>("[data-key-back]");
+        if (back) {
+          e.preventDefault();
+          back.click();
+        }
+      }
+    }
+  });
+</script>

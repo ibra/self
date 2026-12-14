@@ -67,6 +67,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
     </div>
     <a
       href={`/${section}`}
+      data-key-back
       class="group mt-10 inline-flex items-baseline gap-3 text-base no-underline animate-fade stagger-300"
     >
       <span class="text-slate-600 text-sm shrink-0">&lt;</span>
