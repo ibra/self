@@ -36,8 +36,8 @@ p code {
 }
 
 /* Blockquotes */
-blockquote {
-  @apply border-l-4 border-slate-500 pl-4 pr-4 pt-3 pb-1 my-4 rounded-r;
+.post-content blockquote {
+  @apply border-l-4 border-slate-500 px-4 py-3 my-5 rounded-r;
   background-color: rgba(148, 163, 184, 0.07);
 }
 
