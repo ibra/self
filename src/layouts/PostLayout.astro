@@ -12,6 +12,8 @@ const isPoetry = frontmatter.tags?.includes("poetry");
 const section = isPoetry ? "poetry" : "notes";
 
 const description = frontmatter.description ?? excerpt(rawContent());
+
+const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`);
 ---
 
 <Layout
@@ -41,9 +43,12 @@ const description = frontmatter.description ?? excerpt(rawContent());
           </span>
         )}
         {frontmatter.tags?.map((tag: string) => (
-          <span class="text-xs text-slate-500 border border-slate-700 rounded px-2 py-1">
+          <a
+            href={tagUrl(tag)}
+            class="text-xs text-slate-500 border border-slate-700 rounded px-2 py-1 hover:text-white hover:border-white transition-all duration-300"
+          >
             {tag}
-          </span>
+          </a>
         ))}
       </div>
     )}
