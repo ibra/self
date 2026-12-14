@@ -6,7 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        space: ["Jetbrains Mono", ...defaultTheme.fontFamily.mono],
+        space: ["JetBrains Mono Variable", ...defaultTheme.fontFamily.mono],
       },
       animation: { fade: "enter .5s both" },
       keyframes: {
