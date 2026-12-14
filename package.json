@@ -8,7 +8,8 @@
     "build": "astro build",
     "new": "node scripts/new.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "reviews": "node scripts/letterboxd.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
