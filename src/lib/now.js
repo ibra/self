@@ -66,7 +66,7 @@ async function project() {
   return {
     title: repo.name,
     url: repo.html_url,
-    meta: day(repo.pushed_at),
+    meta: repo.description ? repo.description.toLowerCase() : day(repo.pushed_at),
   };
 }
 
@@ -98,10 +98,12 @@ async function film() {
 async function writing() {
   const [post] = posts();
   if (!post) return null;
+  const tags = post.frontmatter.tags ?? [];
+  const kind = tags.includes("poetry") ? "a poem" : tags.includes("reviews") ? "a review" : "a note";
   return {
     title: post.frontmatter.title,
     url: post.url,
-    meta: day(post.frontmatter.date),
+    meta: `${kind}, ${day(post.frontmatter.date)}`,
   };
 }
 
@@ -110,9 +112,9 @@ export async function now() {
     [game, project, film, writing].map(attempt)
   );
   return [
-    { label: "making", item: making },
-    { label: "building", item: building },
-    { label: "watched", item: watched },
-    { label: "wrote", item: wrote },
+    { label: "making a game", item: making },
+    { label: "last pushed to", item: building },
+    { label: "last watched", item: watched },
+    { label: "last wrote", item: wrote },
   ].filter((row) => row.item);
 }
