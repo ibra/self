@@ -10,13 +10,11 @@ import {
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const args = process.argv.slice(2);
-const dry = args.includes("--dry");
-const source = args.find((a) => !a.startsWith("--") && !/^\d+$/.test(a));
-const minWords = Number(args.find((a) => /^\d+$/.test(a)) ?? 90);
+const [source, ...films] = process.argv.slice(2);
+const wanted = new Set(films.map((f) => f.toLowerCase()));
 
 if (!source) {
-  console.error("usage: npm run reviews <letterboxd export .zip or folder> [min words] [--dry]");
+  console.error('usage: npm run reviews <letterboxd export .zip or folder> ["film name" ...]');
   process.exit(1);
 }
 
@@ -121,14 +119,31 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+const length = (review) => review.Review.split(/\s+/).filter(Boolean).length;
 const seen = existing();
 const reviews = parse(csv);
 let written = 0;
 
+if (!wanted.size) {
+  for (const review of reviews) {
+    const words = length(review);
+    const mark = seen.has(review["Letterboxd URI"]) ? "  (on site)" : "";
+    console.log(`${review.Name.toLowerCase()}, ${words} words${mark}`);
+  }
+  process.exit(0);
+}
+
+const longest = new Map();
 for (const review of reviews) {
+  const name = review.Name.toLowerCase();
+  if (wanted.has(name) && length(review) > length(longest.get(name) ?? { Review: "" })) {
+    longest.set(name, review);
+  }
+}
+
+for (const review of longest.values()) {
   const url = review["Letterboxd URI"];
-  const words = review.Review.split(/\s+/).filter(Boolean).length;
-  if (seen.has(url) || words < minWords) continue;
+  if (seen.has(url)) continue;
 
   const date = review["Watched Date"] || review.Date;
   const dir = join(notes, date.slice(0, 4));
@@ -136,7 +151,7 @@ for (const review of reviews) {
   if (existsSync(file)) file = join(dir, `${date}-${slugify(review.Name)}.md`);
 
   const frontmatter = [
-    `title: ${JSON.stringify(review.Name.toLowerCase())}`,
+    `title: ${JSON.stringify(`film review: ${review.Name.toLowerCase()}`)}`,
     `date: ${date}`,
     `tags: ["reviews"]`,
     "review:",
@@ -148,10 +163,9 @@ for (const review of reviews) {
   ];
 
   written++;
-  console.log(`${dry ? "would write" : "wrote"} notes/${file.slice(notes.length)} (${words} words)`);
-  if (dry) continue;
+  console.log(`wrote notes/${file.slice(notes.length)}`);
   mkdirSync(dir, { recursive: true });
   writeFileSync(file, `---\n${frontmatter.join("\n")}\n---\n\n${markdown(review.Review)}\n`);
 }
 
-console.log(`${written} of ${reviews.length} reviews ${dry ? "to import" : "imported"} (${minWords}+ words)`);
+console.log(`${written} imported`);
