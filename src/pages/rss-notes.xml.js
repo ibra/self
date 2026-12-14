@@ -4,7 +4,7 @@ export function GET(context) {
   return feed({
     kind: "notes",
     title: "ibrahim hisham ~ notes",
-    description: "some blips from the void.",
+    description: "some occasional blips.",
     site: context.site,
   });
 }
