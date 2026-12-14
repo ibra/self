@@ -1,6 +1,6 @@
 import { posts } from "../lib/posts.js";
 
-const pages = ["/", "/work", "/notes", "/poetry", "/self"];
+const pages = ["/", "/work", "/notes", "/poetry", "/self", "/now"];
 
 export function GET(context) {
   const urls = [

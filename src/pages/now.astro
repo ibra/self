@@ -1,0 +1,41 @@
+---
+import Nav from "@components/Nav.astro";
+import Layout from "@layouts/BaseLayout.astro";
+import Container from "@components/Container.astro";
+import Heading from "@components/Heading.astro";
+import { now } from "../lib/now.js";
+
+const rows = await now();
+const external = (url: string) => url.startsWith("http");
+---
+
+<Layout title="ibrahim hisham ~ now">
+  <Container>
+    <Nav />
+    <Heading title="now" styling="stagger-50" />
+    <p class="stagger-100 animate-fade text-lg mb-5">signs of life.</p>
+
+    <ul
+      class="text-slate-400 antialiased text-base animate-fade stagger-150 grid grid-cols-2 gap-y-6 gap-x-6"
+    >
+      {
+        rows.map(({ label, item }) => (
+          <li>
+            {label} <br />
+            <a
+              href={item.url}
+              data-key-item
+              target={external(item.url) ? "_blank" : undefined}
+              rel={external(item.url) ? "noreferrer" : undefined}
+              class="text-slate-200 hover:text-slate-400 focus-visible:text-slate-400 outline-none lowercase"
+            >
+              {item.title}
+            </a>
+            <br />
+            <span class="text-slate-600 text-sm">{item.meta}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</Layout>
