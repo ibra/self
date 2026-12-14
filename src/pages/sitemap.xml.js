@@ -1,15 +1,11 @@
+import { posts } from "../lib/posts.js";
+
 const pages = ["/", "/work", "/notes", "/poetry", "/self"];
 
-export async function get(context) {
-  const posts = {
-    ...(await import.meta.glob("./notes/**/*.md", { eager: true })),
-    ...(await import.meta.glob("./poetry/**/*.md", { eager: true })),
-  };
-
+export function GET(context) {
   const urls = [
     ...pages.map((page) => ({ url: page })),
-    ...Object.values(posts)
-      .filter((post) => !post.frontmatter.archive)
+    ...posts()
       .map((post) => ({
         url: post.url,
         date: new Date(post.frontmatter.date).toISOString().slice(0, 10),

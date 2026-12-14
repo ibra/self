@@ -4,14 +4,9 @@ import Layout from "@layouts/BaseLayout.astro";
 import Container from "@components/Container.astro";
 import CompactListItem from "@components/CompactListItem.astro";
 import Heading from "@components/Heading.astro";
+import { posts as allPosts } from "../../lib/posts.js";
 
-const posts = (await Astro.glob("./**/*.md"))
-  .filter((post: any) => !post.frontmatter.archive)
-  .sort(
-    (a: any, b: any) =>
-      (new Date(b.frontmatter.date) as any) -
-      (new Date(a.frontmatter.date) as any)
-  );
+const posts = allPosts("poetry");
 ---
 
 <Layout title="ibrahim hisham ~ poetry">

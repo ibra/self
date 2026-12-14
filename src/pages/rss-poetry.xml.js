@@ -1,10 +1,10 @@
 import { feed } from "../lib/feed.js";
 
-export async function get(context) {
+export function GET(context) {
   return feed({
+    kind: "poetry",
     title: "ibrahim hisham ~ poetry",
     description: "select pieces from the void.",
-    posts: await import.meta.glob("./poetry/**/*.md", { eager: true }),
     site: context.site,
   });
 }

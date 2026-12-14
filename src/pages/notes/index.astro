@@ -6,16 +6,9 @@ import CompactListItem from "@components/CompactListItem.astro";
 import Heading from "@components/Heading.astro";
 import TabPanels from "@components/TabPanels.astro";
 import TabPanel from "@components/TabPanel.astro";
+import { posts } from "../../lib/posts.js";
 
-const allPosts = await Astro.glob("./**/*.md");
-
-const sortedPosts = allPosts.sort(
-  (a: any, b: any) =>
-    (new Date(b.frontmatter.date) as any) -
-    (new Date(a.frontmatter.date) as any)
-);
-
-const nonArchivedPosts = sortedPosts.filter((post: any) => !post.frontmatter.archive);
+const nonArchivedPosts = posts("notes");
 
 const allTags = new Set<string>();
 nonArchivedPosts.forEach((post: any) => {

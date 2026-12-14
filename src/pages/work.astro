@@ -7,15 +7,6 @@ import Heading from "@components/Heading.astro";
 import TabPanels from "@components/TabPanels.astro";
 import TabPanel from "@components/TabPanel.astro";
 
-const poetryPosts = await Astro.glob("./poetry/**/*.md");
-const sortedPoetry = poetryPosts
-  .sort(
-    (a, b) =>
-      (new Date(b.frontmatter.date) as any) -
-      (new Date(a.frontmatter.date) as any)
-  )
-  .slice(0, 4);
-
 const categories = [
   {
     name: "games",

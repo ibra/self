@@ -1,16 +1,16 @@
 import rss from "@astrojs/rss";
 import { excerpt } from "./excerpt.js";
+import { posts } from "./posts.js";
 
-export function feed({ title, description, posts, site }) {
-  const items = Object.values(posts)
-    .filter((post) => !post.frontmatter.archive)
-    .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date))
-    .map((post) => ({
+export async function feed({ kind, title, description, site }) {
+  const items = await Promise.all(
+    posts(kind).map(async (post) => ({
       title: post.frontmatter.title,
       pubDate: new Date(post.frontmatter.date),
       link: post.url,
       description: post.frontmatter.description ?? excerpt(post.rawContent()),
-    }));
+    }))
+  );
 
   return rss({
     title,

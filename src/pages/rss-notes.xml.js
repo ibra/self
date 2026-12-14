@@ -1,10 +1,10 @@
 import { feed } from "../lib/feed.js";
 
-export async function get(context) {
+export function GET(context) {
   return feed({
+    kind: "notes",
     title: "ibrahim hisham ~ notes",
-    description: "some blips here and there.",
-    posts: await import.meta.glob("./notes/**/*.md", { eager: true }),
+    description: "some blips from the void.",
     site: context.site,
   });
 }
