@@ -5,6 +5,7 @@
 :root {
   color-scheme: dark;
   scrollbar-gutter: stable;
+  font-variant-ligatures: none;
 }
 
 * {
