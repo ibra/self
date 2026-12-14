@@ -79,3 +79,9 @@ nav span[aria-hidden="true"] {
 .stagger-550 {
   animation-delay: 550ms;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade {
+    animation: none;
+  }
+}
