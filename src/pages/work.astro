@@ -32,7 +32,7 @@ const categories = [
         description:
           "collection of various little games made for jams and competitions.",
         url: "https://ibrahh.itch.io",
-        metadata: "itch.io",
+        metadata: "since 2021, itch.io",
         delay: 350,
       },
     ],
@@ -45,7 +45,7 @@ const categories = [
         description:
           "lightweight cross-platform time-tracking application written in rust.",
         url: "https://github.com/ibra/lachesis",
-        metadata: "2024, Rust",
+        metadata: "2024, GitHub",
         delay: 150,
       },
       {
@@ -53,7 +53,7 @@ const categories = [
         description:
           "a modern, minimalistic pastebin. developed backend in rust, deployed on the edge.",
         url: "https://snip.tf/",
-        metadata: "2024, Rust",
+        metadata: "2024, Web",
         delay: 250,
       },
       {
@@ -61,7 +61,7 @@ const categories = [
         description:
           "robust, extensible dialogue framework for the unity game engine.",
         url: "https://github.com/Ibralogue/Ibralogue",
-        metadata: "2021, C#",
+        metadata: "2021, GitHub",
         delay: 350,
       },
     ],
@@ -87,6 +87,7 @@ const categories = [
                   title={item.title}
                   description={item.description}
                   url={item.url}
+                  metadata={item.metadata}
                   delay={item.delay}
                 />
               ))}
