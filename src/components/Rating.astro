@@ -6,23 +6,35 @@ interface Props {
 const { value } = Astro.props;
 const on = "#e2e8f0";
 const off = "#334155";
+const star =
+  "M12 2.5l2.94 6.06 6.56.95-4.75 4.63 1.12 6.53L12 17.6l-5.87 3.07 1.12-6.53L2.5 9.51l6.56-.95z";
 
 const fill = (i: number) => {
   const amount = Math.max(0, Math.min(1, value - i));
   if (amount >= 1) return on;
   if (amount <= 0) return off;
-  return `linear-gradient(90deg, ${on} 50%, ${off} 50%)`;
+  return "url(#half-star)";
 };
 ---
 
 <span
-  class="inline-flex items-center gap-[7px] h-6 align-middle"
+  class="inline-flex items-center gap-[3px] h-6 align-middle"
   role="img"
   aria-label={`${value} out of 5`}
 >
   {
     [0, 1, 2, 3, 4].map((i) => (
-      <span class="w-[6px] h-[6px] rounded-full" style={`background: ${fill(i)}`} />
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+        {fill(i) === "url(#half-star)" && (
+          <defs>
+            <linearGradient id="half-star">
+              <stop offset="50%" stop-color={on} />
+              <stop offset="50%" stop-color={off} />
+            </linearGradient>
+          </defs>
+        )}
+        <path d={star} fill={fill(i)} />
+      </svg>
     ))
   }
 </span>
