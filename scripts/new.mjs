@@ -2,13 +2,11 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-// usage: npm run new poem "title"
-//        npm run new note "title" [tags...]
+const [kind, title, ...rest] = process.argv.slice(2);
 
-const [kind, title, ...tags] = process.argv.slice(2);
-
-if (!["poem", "note"].includes(kind) || !title) {
+if (!["poem", "note", "review"].includes(kind) || !title) {
   console.error('usage: npm run new <poem|note> "title" [tags...]');
+  console.error('       npm run new review "film" [rating] [year]');
   process.exit(1);
 }
 
@@ -23,19 +21,34 @@ const slug = title
   .replace(/^-|-$/g, "");
 
 const dir = kind === "poem" ? `poetry/${year}` : `notes/${year}`;
-const name = kind === "poem" ? slug : date;
-const path = fileURLToPath(new URL(`../src/pages/${dir}/${name}.md`, import.meta.url));
+const at = (name) => fileURLToPath(new URL(`../src/pages/${dir}/${name}.md`, import.meta.url));
+
+let path = at(kind === "poem" ? slug : date);
+if (existsSync(path) && kind !== "poem") path = at(`${date}-${slug}`);
 
 if (existsSync(path)) {
   console.error(`already exists: ${path}`);
   process.exit(1);
 }
 
-const frontmatter = [
-  `title: ${JSON.stringify(title)}`,
-  `date: ${date}`,
-  ...(tags.length ? [`tags: ${JSON.stringify(tags)}`] : []),
-];
+const [rating, released] = rest;
+
+const frontmatter =
+  kind === "review"
+    ? [
+        `title: ${JSON.stringify(`film review: ${title}`)}`,
+        `date: ${date}`,
+        `tags: ["reviews"]`,
+        "review:",
+        "  kind: film",
+        ...(released ? [`  year: ${released}`] : []),
+        ...(rating ? [`  rating: ${rating}`] : []),
+      ]
+    : [
+        `title: ${JSON.stringify(title)}`,
+        `date: ${date}`,
+        ...(rest.length ? [`tags: ${JSON.stringify(rest)}`] : []),
+      ];
 
 mkdirSync(new URL(`../src/pages/${dir}/`, import.meta.url), { recursive: true });
 writeFileSync(path, `---\n${frontmatter.join("\n")}\n---\n\n`);
