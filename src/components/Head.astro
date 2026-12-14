@@ -39,6 +39,11 @@ const person = {
 
 <head>
   <meta charset="utf-8" />
+  <script is:inline>
+    addEventListener("pagereveal", (e) => {
+      if (e.viewTransition) document.documentElement.classList.add("revealed");
+    });
+  </script>
   <title>{title}</title>
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

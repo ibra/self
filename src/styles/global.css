@@ -86,3 +86,21 @@ nav span[aria-hidden="true"] {
     animation: none;
   }
 }
+
+@view-transition {
+  navigation: auto;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+.revealed .site-nav .animate-fade {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
