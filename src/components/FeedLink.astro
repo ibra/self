@@ -1,0 +1,15 @@
+---
+interface Props {
+  feed: "notes" | "poetry";
+}
+
+const { feed } = Astro.props;
+---
+
+<nav aria-label="feed" class="mt-8 animate-fade stagger-300">
+  <div class="flex items-center text-slate-400 antialiased text-base">
+    <span>rss</span>
+    <span aria-hidden="true"></span>
+    <a href={`/rss-${feed}.xml`}>{feed}</a>
+  </div>
+</nav>

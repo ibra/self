@@ -6,6 +6,7 @@ import CompactListItem from "@components/CompactListItem.astro";
 import Heading from "@components/Heading.astro";
 import TabPanels from "@components/TabPanels.astro";
 import TabPanel from "@components/TabPanel.astro";
+import FeedLink from "@components/FeedLink.astro";
 import { posts } from "../../lib/posts.js";
 
 const nonArchivedPosts = posts("notes");
@@ -65,10 +66,6 @@ allTags.forEach((tag) => {
       }
     </TabPanels>
 
-    <p class="text-sm mt-8 animate-fade stagger-300">
-      rss: <a href="/rss-notes.xml" class="text-slate-200 hover:text-slate-400"
-        >notes</a
-      >
-    </p>
+    <FeedLink feed="notes" />
   </Container>
 </Layout>
