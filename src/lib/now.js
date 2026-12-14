@@ -98,12 +98,10 @@ async function film() {
 async function writing() {
   const [post] = posts();
   if (!post) return null;
-  const tags = post.frontmatter.tags ?? [];
-  const kind = tags.includes("poetry") ? "a poem" : tags.includes("reviews") ? "a review" : "a note";
   return {
     title: post.frontmatter.title,
     url: post.url,
-    meta: `${kind}, ${day(post.frontmatter.date)}`,
+    meta: day(post.frontmatter.date),
   };
 }
 
