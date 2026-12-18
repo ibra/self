@@ -29,7 +29,7 @@ video {
 
 /* Code blocks */
 pre {
-  @apply bg-surface border border-rule rounded-md p-4 my-4 overflow-x-auto;
+  @apply bg-surface border border-rule p-4 my-4 overflow-x-auto;
 }
 
 code {
@@ -37,12 +37,12 @@ code {
 }
 
 p code {
-  @apply bg-surface border border-rule rounded px-1.5 py-0.5 text-sm;
+  @apply bg-surface border border-rule px-1.5 py-0.5 text-sm;
 }
 
 /* Blockquotes */
 .post-content blockquote {
-  @apply border-l-4 border-dim px-4 py-3 my-5 rounded-r;
+  @apply border-l-4 border-dim px-4 py-3 my-5;
   background-color: rgba(148, 163, 184, 0.07);
 }
 

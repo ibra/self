@@ -42,19 +42,19 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
     {(frontmatter.tags?.length > 0 || frontmatter.archive || review?.rewatch) && (
       <div class="flex gap-2 mb-5 stagger-150 animate-fade">
         {frontmatter.archive && (
-          <span class="text-xs text-ink border border-ink rounded px-2 py-1">
+          <span class="text-xs text-ink border border-ink px-2 py-1">
             archived
           </span>
         )}
         {review?.rewatch && (
-          <span class="text-xs text-dim border border-rule rounded px-2 py-1">
+          <span class="text-xs text-dim border border-rule px-2 py-1">
             rewatch
           </span>
         )}
         {frontmatter.tags?.map((tag: string) => (
           <a
             href={tagUrl(tag)}
-            class="text-xs text-dim border border-rule rounded px-2 py-1 hover:text-strong hover:border-strong transition-all duration-300"
+            class="text-xs text-dim border border-rule px-2 py-1 hover:text-strong hover:border-strong transition-all duration-300"
           >
             {tag}
           </a>
@@ -91,7 +91,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
     {isPoetry && (
       <button
         id="poetry-fit-toggle"
-        class="hidden text-xs px-3 py-1.5 mb-5 rounded border border-muted text-body hover:text-strong hover:border-strong transition-all duration-300"
+        class="hidden text-xs px-3 py-1.5 mb-5 border border-muted text-body hover:text-strong hover:border-strong transition-all duration-300"
       >
         fit to screen
       </button>
