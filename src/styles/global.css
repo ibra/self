@@ -65,7 +65,7 @@ nav a {
   @apply text-ink hover:text-body transition-colors;
 }
 
-nav span[aria-hidden="true"] {
+nav > div:not(.theme-toggle) > span[aria-hidden="true"] {
   @apply w-[5px] h-[5px] bg-body mx-2;
 }
 
