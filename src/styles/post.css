@@ -1,5 +1,10 @@
+.post-content :is(p, li, blockquote),
+.post-content :is(p, li, blockquote) :not(code) {
+  @apply font-sans;
+}
+
 .post-content p {
-  @apply mb-5;
+  @apply mb-5 text-[1.0625rem] leading-[1.75];
 }
 
 .post-content.poetry p {
@@ -14,7 +19,7 @@ h2 {
 }
 
 p a {
-  @apply font-bold underline text-slate-400 underline-offset-4 hover:text-slate-50;
+  @apply font-bold underline text-body underline-offset-4 hover:text-strong;
 }
 
 img,
@@ -24,27 +29,27 @@ video {
 
 /* Code blocks */
 pre {
-  @apply bg-slate-900 border border-slate-700 rounded-md p-4 my-4 overflow-x-auto;
+  @apply bg-surface border border-rule rounded-md p-4 my-4 overflow-x-auto;
 }
 
 code {
-  @apply font-space text-sm text-slate-300;
+  @apply font-space text-sm text-ink;
 }
 
 p code {
-  @apply bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-sm;
+  @apply bg-surface border border-rule rounded px-1.5 py-0.5 text-sm;
 }
 
 /* Blockquotes */
 .post-content blockquote {
-  @apply border-l-4 border-slate-500 px-4 py-3 my-5 rounded-r;
+  @apply border-l-4 border-dim px-4 py-3 my-5 rounded-r;
   background-color: rgba(148, 163, 184, 0.07);
 }
 
 .post-content blockquote p {
-  @apply text-slate-300 mb-0;
+  @apply text-ink mb-0;
 }
 
 blockquote strong {
-  @apply text-slate-200 font-bold;
+  @apply text-ink font-bold;
 }

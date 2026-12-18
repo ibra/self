@@ -13,6 +13,19 @@
     const target = e.target as HTMLElement;
     if (target.closest("input, textarea, select, [contenteditable]")) return;
 
+    if (e.key === "t") {
+      const options = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-theme-option]")
+      );
+      if (!options.length) return;
+      e.preventDefault();
+      const at = options.findIndex(
+        (option) => option.getAttribute("aria-pressed") === "true"
+      );
+      options[(at + 1) % options.length].click();
+      return;
+    }
+
     if (e.key in vertical) {
       const list = items();
       if (!list.length) return;
@@ -30,7 +43,7 @@
     if (e.key in horizontal) {
       const tabs = Array.from(document.querySelectorAll<HTMLElement>(".tab-btn"));
       if (tabs.length) {
-        const at = tabs.findIndex((tab) => tab.classList.contains("border-white"));
+        const at = tabs.findIndex((tab) => tab.classList.contains("border-strong"));
         const tab = tabs[at + horizontal[e.key]];
         if (!tab) return;
         e.preventDefault();

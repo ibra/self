@@ -4,6 +4,8 @@ import Head from "@components/Head.astro";
 import KeyboardNav from "@components/KeyboardNav.astro";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght-italic.css";
 import "../styles/global.css";
 
 interface Props {
@@ -20,7 +22,7 @@ const { title, description, date, image, centered = false } = Astro.props;
 <html lang="en">
   <Head title={title} description={description} date={date} image={image} />
 
-  <body class="bg-[#050505]">
+  <body class="bg-paper">
     <StarField />
     <KeyboardNav />
     <div

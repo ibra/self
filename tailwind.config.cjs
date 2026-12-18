@@ -5,8 +5,20 @@ module.exports = {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      colors: {
+        paper: "var(--paper)",
+        strong: "var(--strong)",
+        ink: "var(--ink)",
+        body: "var(--body)",
+        dim: "var(--dim)",
+        muted: "var(--muted)",
+        rule: "var(--rule)",
+        surface: "var(--surface)",
+        accent: "var(--accent)",
+      },
       fontFamily: {
         space: ["JetBrains Mono Variable", ...defaultTheme.fontFamily.mono],
+        sans: ["Hanken Grotesk Variable", ...defaultTheme.fontFamily.sans],
       },
       animation: { fade: "enter .5s both" },
       keyframes: {

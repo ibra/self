@@ -77,7 +77,23 @@ const person = {
       <script type="application/ld+json" set:html={JSON.stringify(person)} />
     )
   }
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#141414" />
+  <script is:inline>
+    (() => {
+      const colors = { light: "#ebe3d3", dark: "#141414", noise: "#e65c1e" };
+      let theme;
+      try {
+        theme = localStorage.getItem("theme");
+      } catch (e) {}
+      if (!(theme in colors)) {
+        theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = theme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        .setAttribute("content", colors[theme]);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link
     rel="alternate"

@@ -1,0 +1,65 @@
+---
+const themes = [
+  { name: "light", swatch: "#ebe3d3", delay: 450 },
+  { name: "dark", swatch: "#141414", delay: 500 },
+  { name: "noise", swatch: "#e65c1e", delay: 550 },
+];
+---
+
+<div class="flex items-center gap-2" role="group" aria-label="theme">
+  {
+    themes.map((theme) => (
+      <button
+        type="button"
+        data-theme-option={theme.name}
+        aria-label={`${theme.name} theme`}
+        aria-pressed="false"
+        title={theme.name}
+        class={`theme-swatch animate-fade stagger-${theme.delay}`}
+        style={`background-color: ${theme.swatch}`}
+      />
+    ))
+  }
+</div>
+
+<script>
+  const root = document.documentElement;
+  const options = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-option]")
+  );
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function sync() {
+    options.forEach((option) =>
+      option.setAttribute(
+        "aria-pressed",
+        String(option.dataset.themeOption === root.dataset.theme)
+      )
+    );
+  }
+
+  function apply(theme: string) {
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {}
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute(
+        "content",
+        getComputedStyle(root).getPropertyValue("--paper").trim()
+      );
+    sync();
+  }
+
+  options.forEach((option) =>
+    option.addEventListener("click", () => {
+      const theme = option.dataset.themeOption!;
+      if (theme === root.dataset.theme) return;
+      if (!document.startViewTransition || reduced.matches) apply(theme);
+      else document.startViewTransition(() => apply(theme));
+    })
+  );
+
+  sync();
+</script>

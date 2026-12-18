@@ -28,7 +28,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
   <Container class="overflow-x-auto">
     <Nav />
     <Heading title={frontmatter.title} />
-    <p class="stagger-100 animate-fade text-slate-400 text-lg mb-3 italic">
+    <p class="stagger-100 animate-fade text-body text-lg mb-3 italic">
       {
         new Date(frontmatter.date)
           .toLocaleDateString("en-US", {
@@ -42,19 +42,19 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
     {(frontmatter.tags?.length > 0 || frontmatter.archive || review?.rewatch) && (
       <div class="flex gap-2 mb-5 stagger-150 animate-fade">
         {frontmatter.archive && (
-          <span class="text-xs text-slate-200 border border-slate-100 rounded px-2 py-1">
+          <span class="text-xs text-ink border border-ink rounded px-2 py-1">
             archived
           </span>
         )}
         {review?.rewatch && (
-          <span class="text-xs text-slate-500 border border-slate-700 rounded px-2 py-1">
+          <span class="text-xs text-dim border border-rule rounded px-2 py-1">
             rewatch
           </span>
         )}
         {frontmatter.tags?.map((tag: string) => (
           <a
             href={tagUrl(tag)}
-            class="text-xs text-slate-500 border border-slate-700 rounded px-2 py-1 hover:text-white hover:border-white transition-all duration-300"
+            class="text-xs text-dim border border-rule rounded px-2 py-1 hover:text-strong hover:border-strong transition-all duration-300"
           >
             {tag}
           </a>
@@ -62,7 +62,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
       </div>
     )}
     {review && (
-      <ul class="text-slate-400 antialiased text-base animate-fade stagger-200 flex gap-x-12 mb-8">
+      <ul class="text-body antialiased text-base animate-fade stagger-200 flex gap-x-12 mb-8">
         {review.name && (
           <li>
             {review.kind ?? "film"} <br />
@@ -71,12 +71,12 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
                 href={review.url}
                 target="_blank"
                 rel="noopener"
-                class="text-slate-200 underline decoration-slate-600 underline-offset-4 hover:text-white hover:decoration-white transition-all duration-300"
+                class="text-ink underline decoration-muted underline-offset-4 hover:text-strong hover:decoration-strong transition-all duration-300"
               >
                 {review.name}{review.year && ` (${review.year})`}
               </a>
             ) : (
-              <span class="text-slate-200">{review.name}{review.year && ` (${review.year})`}</span>
+              <span class="text-ink">{review.name}{review.year && ` (${review.year})`}</span>
             )}
           </li>
         )}
@@ -91,7 +91,7 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
     {isPoetry && (
       <button
         id="poetry-fit-toggle"
-        class="hidden text-xs px-3 py-1.5 mb-5 rounded border border-slate-600 text-slate-400 hover:text-white hover:border-white transition-all duration-300"
+        class="hidden text-xs px-3 py-1.5 mb-5 rounded border border-muted text-body hover:text-strong hover:border-strong transition-all duration-300"
       >
         fit to screen
       </button>
@@ -104,8 +104,8 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
       data-key-back
       class="group mt-10 inline-flex items-baseline gap-3 text-base no-underline animate-fade stagger-300"
     >
-      <span class="text-slate-600 text-sm shrink-0">&lt;</span>
-      <span class="text-slate-200 group-hover:text-white transition-colors">
+      <span class="text-accent text-sm shrink-0">&lt;</span>
+      <span class="text-ink group-hover:text-strong transition-colors">
         back to {section}
       </span>
     </a>
@@ -140,10 +140,10 @@ const tagUrl = (tag: string) => (tag === "poetry" ? "/poetry" : `/notes#${tag}`)
           }
 
           toggle.textContent = fitting ? 'original' : 'fit to screen';
-          toggle.classList.toggle('border-white', fitting);
-          toggle.classList.toggle('text-white', fitting);
-          toggle.classList.toggle('border-slate-600', !fitting);
-          toggle.classList.toggle('text-slate-400', !fitting);
+          toggle.classList.toggle('border-strong', fitting);
+          toggle.classList.toggle('text-strong', fitting);
+          toggle.classList.toggle('border-muted', !fitting);
+          toggle.classList.toggle('text-body', !fitting);
           if (!fitting) checkOverflow();
         });
       }

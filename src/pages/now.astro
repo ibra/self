@@ -16,7 +16,7 @@ const external = (url: string) => url.startsWith("http");
     <p class="stagger-100 animate-fade text-lg mb-5">signs of life.</p>
 
     <ul
-      class="text-slate-400 antialiased text-base animate-fade stagger-150 grid grid-cols-2 gap-y-6 gap-x-6"
+      class="text-body antialiased text-base animate-fade stagger-150 grid grid-cols-2 gap-y-6 gap-x-6"
     >
       {
         rows.map(({ label, item }) => (
@@ -27,12 +27,12 @@ const external = (url: string) => url.startsWith("http");
               data-key-item
               target={external(item.url) ? "_blank" : undefined}
               rel={external(item.url) ? "noreferrer" : undefined}
-              class="text-slate-200 hover:text-slate-400 focus-visible:text-slate-400 outline-none lowercase"
+              class="text-ink hover:text-body focus-visible:text-body outline-none lowercase"
             >
               {item.title}
             </a>
             <br />
-            <span class="text-slate-600 text-sm">{item.meta}</span>
+            <span class="text-muted text-sm">{item.meta}</span>
           </li>
         ))
       }

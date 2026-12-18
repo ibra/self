@@ -12,10 +12,10 @@ const { items, defaultIndex = 0, syncHash = false } = Astro.props;
   {
     items.map((item, index) => (
       <button
-        class={`tab-btn text-sm md:text-base px-4 py-2 rounded border hover:text-white hover:border-white transition-all duration-300 ${
+        class={`tab-btn text-sm md:text-base px-4 py-2 rounded border hover:text-strong hover:border-strong transition-all duration-300 ${
           index === defaultIndex
-            ? "border-white text-white"
-            : "border-slate-600 text-slate-400"
+            ? "border-strong text-strong"
+            : "border-muted text-body"
         }`}
         data-index={index}
         data-tab={item}
@@ -60,10 +60,10 @@ const { items, defaultIndex = 0, syncHash = false } = Astro.props;
       active = index;
 
       buttons.forEach((btn, i) => {
-        btn.classList.toggle("border-white", i === index);
-        btn.classList.toggle("text-white", i === index);
-        btn.classList.toggle("border-slate-600", i !== index);
-        btn.classList.toggle("text-slate-400", i !== index);
+        btn.classList.toggle("border-strong", i === index);
+        btn.classList.toggle("text-strong", i === index);
+        btn.classList.toggle("border-muted", i !== index);
+        btn.classList.toggle("text-body", i !== index);
       });
 
       panels.forEach((panel, i) => {

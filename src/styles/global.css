@@ -2,8 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --paper: #141414;
+  --strong: #ffffff;
+  --ink: #edece8;
+  --body: #a3a29d;
+  --dim: #85847e;
+  --muted: #66655f;
+  --rule: #3a3a37;
+  --surface: #1c1c1b;
+  --accent: #ff6b1f;
+  --selection: rgba(255, 107, 31, 0.3);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ebe3d3;
+  --strong: #120c08;
+  --ink: #2a2019;
+  --body: #5f4f40;
+  --dim: #7c6955;
+  --muted: #9a8468;
+  --rule: #cfc2aa;
+  --surface: #e2d8c4;
+  --accent: #a9431e;
+  --selection: rgba(169, 67, 30, 0.22);
+}
+
+[data-theme="noise"] {
+  color-scheme: light;
+  --paper: #e65c1e;
+  --strong: #000000;
+  --ink: #160b05;
+  --body: #3b1708;
+  --dim: #5e230b;
+  --muted: #7f300e;
+  --rule: #c44c12;
+  --surface: #d9531a;
+  --accent: #fff1e4;
+  --selection: rgba(255, 241, 228, 0.45);
+}
+
+:root {
   scrollbar-gutter: stable;
   font-variant-ligatures: none;
 }
@@ -16,25 +58,38 @@
 }
 
 p {
-  @apply text-slate-400 text-base antialiased;
+  @apply text-body text-base antialiased;
 }
 
 nav a {
-  @apply text-slate-200 hover:text-slate-400 transition-colors;
+  @apply text-ink hover:text-body transition-colors;
 }
 
 nav span[aria-hidden="true"] {
-  @apply w-[5px] h-[5px] bg-slate-400 rounded-full mx-2;
+  @apply w-[5px] h-[5px] bg-body mx-2;
+}
+
+.theme-swatch {
+  @apply block w-[9px] h-[9px] outline outline-1 outline-offset-0 outline-muted transition-all duration-300;
+}
+
+.theme-swatch:hover,
+.theme-swatch:focus-visible {
+  @apply outline-body;
+}
+
+.theme-swatch[aria-pressed="true"] {
+  @apply outline-ink outline-offset-2;
 }
 
 ::-moz-selection {
-  color: #fff;
-  background: #ffffff1c;
+  color: var(--strong);
+  background: var(--selection);
 }
 
 ::selection {
-  color: #fff;
-  background: #ffffff1c;
+  color: var(--strong);
+  background: var(--selection);
 }
 
 .stagger-50 {

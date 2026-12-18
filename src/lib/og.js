@@ -48,7 +48,7 @@ function stars(seed) {
       top: Math.round(next() * height),
       width: size,
       height: size,
-      backgroundColor: "#e2e8f0",
+      backgroundColor: "#edece8",
       opacity: 0.14 + depth * 0.2,
     });
   });
@@ -58,7 +58,7 @@ const dot = h("div", {
   width: 8,
   height: 8,
   borderRadius: 4,
-  backgroundColor: "#94a3b8",
+  backgroundColor: "#a3a29d",
   margin: "0 18px",
 });
 
@@ -73,7 +73,7 @@ export async function render({ title, date, section, seed }) {
         height,
         display: "flex",
         position: "relative",
-        backgroundColor: "#050505",
+        backgroundColor: "#141414",
         fontFamily: "JetBrains Mono",
       },
       [
@@ -93,9 +93,9 @@ export async function render({ title, date, section, seed }) {
           },
           [
             h("div", { display: "flex", alignItems: "center", fontSize: 30, marginBottom: 28 }, [
-              h("div", { color: "#e2e8f0" }, "ibrahim hisham"),
+              h("div", { color: "#edece8" }, "ibrahim hisham"),
               dot,
-              h("div", { color: "#64748b" }, section),
+              h("div", { color: "#85847e" }, section),
             ]),
             h(
               "div",
@@ -108,7 +108,7 @@ export async function render({ title, date, section, seed }) {
               },
               title.toLowerCase()
             ),
-            h("div", { fontSize: 34, fontStyle: "italic", color: "#94a3b8" }, date),
+            h("div", { fontSize: 34, fontStyle: "italic", color: "#a3a29d" }, date),
           ]
         ),
       ]
