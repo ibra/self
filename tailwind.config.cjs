@@ -18,7 +18,7 @@ module.exports = {
       },
       fontFamily: {
         space: ["JetBrains Mono Variable", ...defaultTheme.fontFamily.mono],
-        sans: ["Hanken Grotesk Variable", ...defaultTheme.fontFamily.sans],
+        sans: ["ABC Areal", "Geist Variable", "Instrument Sans Variable", "system-ui", "sans-serif"],
       },
       animation: { fade: "enter .5s both" },
       keyframes: {
