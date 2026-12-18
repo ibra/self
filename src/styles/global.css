@@ -275,3 +275,8 @@ html.wiping::view-transition-new(root) {
     navigation: none;
   }
 }
+
+[data-theme="hishamian"] .pfp {
+  filter: grayscale(1) contrast(1.12) brightness(1.04);
+  mix-blend-mode: multiply;
+}
