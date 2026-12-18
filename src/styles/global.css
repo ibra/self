@@ -33,16 +33,16 @@
 
 [data-theme="hishamian"] {
   color-scheme: light;
-  --paper: #e65c1e;
+  --paper: #ff6b1f;
   --strong: #000000;
   --ink: #160b05;
   --body: #3b1708;
-  --dim: #5e230b;
+  --dim: #4a1c08;
   --muted: #7f300e;
-  --rule: #c44c12;
-  --surface: #d9531a;
-  --accent: #fff1e4;
-  --selection: rgba(255, 241, 228, 0.45);
+  --rule: #e65c1e;
+  --surface: #f56419;
+  --accent: #000000;
+  --selection: #000000;
 }
 
 :root {
@@ -90,6 +90,21 @@ nav span[aria-hidden="true"] {
 ::selection {
   color: var(--strong);
   background: var(--selection);
+}
+
+[data-theme="hishamian"] ::-moz-selection {
+  color: var(--paper);
+}
+
+[data-theme="hishamian"] ::selection {
+  color: var(--paper);
+}
+
+[data-theme="hishamian"] nav a.text-accent,
+[data-theme="hishamian"] nav a.text-accent:hover {
+  color: var(--paper);
+  background: var(--strong);
+  box-shadow: 0 0 0 3px var(--strong);
 }
 
 .stagger-50 {
