@@ -3,6 +3,7 @@ import Nav from "@components/Nav.astro";
 import Layout from "@layouts/BaseLayout.astro";
 import Container from "@components/Container.astro";
 import Heading from "@components/Heading.astro";
+import Mark from "@components/Mark.astro";
 ---
 
 <Layout title="ibrahim hisham ~ self">
@@ -29,6 +30,20 @@ import Heading from "@components/Heading.astro";
         >
       </li>
       <li>
+        linkedin <br />
+        <a
+          href="https://www.linkedin.com/in/ibrahh"
+          class="text-ink hover:text-body">/ibrahh</a
+        >
+      </li>
+      <li>
+        letterboxd <br />
+        <a
+          href="https://letterboxd.com/ibrahh/"
+          class="text-ink hover:text-body">/ibrahh</a
+        >
+      </li>
+      <li>
         bluesky <br />
         <a
           href="https://bsky.app/profile/ibrhm.bsky.social"
@@ -51,19 +66,15 @@ import Heading from "@components/Heading.astro";
         i'm ibrahim hisham, ibra, or <a
           href="https://instagram.com/generatednoise"
           class="text-ink hover:text-body whitespace-nowrap"
-          ><img
-            src="/apple-touch-icon.png"
-            alt=""
-            width="18"
-            height="18"
-            class="inline-block w-[1.05em] h-[1.05em] mr-1.5 align-[-0.15em]"
-          />@generatednoise</a
+          ><Mark src="/icons/generatednoise.png" />@generatednoise</a
         >.
       </p>
 
       <p class="animate-fade stagger-300 text-lg mt-5">
         by day i'm usually working on software (products, backends, infrastructure). the
-        rest of the time i write and make games under my label, minidevs.
+        rest of the time i write and make games under my label, <span
+          class="whitespace-nowrap"><Mark src="/icons/minidevs.png" />minidevs</span
+        >.
       </p>
 
       <p class="animate-fade stagger-350 text-lg mt-5">
