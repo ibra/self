@@ -69,6 +69,47 @@ nav > div:not(.theme-toggle) > span[aria-hidden="true"] {
   @apply w-[5px] h-[5px] bg-body mx-2;
 }
 
+.key-hint {
+  @apply absolute left-1/2 -top-3 text-[10px] leading-none text-dim opacity-0 pointer-events-none;
+  translate: -50% 2px;
+  transition: opacity 0.25s, translate 0.25s;
+}
+
+.kbd .key-hint {
+  @apply opacity-100;
+  translate: -50% 0;
+}
+
+.key-sheet {
+  @apply m-auto bg-paper text-body border border-rule px-6 py-5 w-[min(420px,calc(100vw-2rem))];
+}
+
+.key-sheet[open] {
+  @apply animate-fade;
+  animation-duration: 0.25s;
+}
+
+.key-sheet::backdrop {
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.key-sheet dl {
+  @apply grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 items-center text-sm;
+}
+
+.key-sheet dt {
+  @apply text-dim whitespace-nowrap;
+}
+
+.key-sheet dd {
+  @apply text-ink;
+}
+
+.key-sheet kbd {
+  @apply inline-block min-w-[1.6em] px-1 text-center text-strong border border-rule border-b-2 font-space;
+}
+
 .theme-option {
   @apply grid place-items-center w-6 h-6 outline-none;
 }

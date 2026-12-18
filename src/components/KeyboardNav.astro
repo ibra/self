@@ -1,4 +1,23 @@
+<dialog id="key-sheet" class="key-sheet" aria-label="keyboard shortcuts">
+  <dl>
+    <dt><kbd>1</kbd> to <kbd>5</kbd></dt>
+    <dd>home, work, notes, poetry, self</dd>
+    <dt><kbd>j</kbd> <kbd>k</kbd></dt>
+    <dd>move through lists</dd>
+    <dt><kbd>h</kbd> <kbd>l</kbd></dt>
+    <dd>switch tabs, go back</dd>
+    <dt><kbd>t</kbd></dt>
+    <dd>next theme</dd>
+    <dt><kbd>shift</kbd> <kbd>t</kbd></dt>
+    <dd>previous theme</dd>
+    <dt><kbd>?</kbd></dt>
+    <dd>this sheet</dd>
+  </dl>
+</dialog>
+
 <script>
+  const root = document.documentElement;
+  const sheet = document.getElementById("key-sheet") as HTMLDialogElement;
   const vertical: Record<string, number> = { j: 1, k: -1 };
   const horizontal: Record<string, number> = { h: -1, l: 1 };
 
@@ -8,21 +27,64 @@
     ).filter((el) => !el.closest("[inert]"));
   }
 
+  function keyboarding() {
+    root.classList.add("kbd");
+    try {
+      sessionStorage.setItem("kbd", "1");
+    } catch (e) {}
+  }
+
+  document.addEventListener("pointerdown", () => {
+    root.classList.remove("kbd");
+    try {
+      sessionStorage.removeItem("kbd");
+    } catch (e) {}
+  });
+
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet) sheet.close();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     const target = e.target as HTMLElement;
     if (target.closest("input, textarea, select, [contenteditable]")) return;
 
-    if (e.key === "t") {
+    if (e.key === "?") {
+      e.preventDefault();
+      if (sheet.open) sheet.close();
+      else sheet.showModal();
+      return;
+    }
+
+    if (sheet.open) return;
+
+    if (e.key === "t" || e.key === "T") {
       const options = Array.from(
         document.querySelectorAll<HTMLElement>("[data-theme-option]")
       );
       if (!options.length) return;
       e.preventDefault();
+      keyboarding();
       const at = options.findIndex(
-        (option) => option.getAttribute("aria-pressed") === "true"
+        (option) => option.getAttribute("aria-checked") === "true"
       );
-      options[(at + 1) % options.length].click();
+      const step = e.shiftKey ? -1 : 1;
+      options[(at + step + options.length) % options.length].click();
+      return;
+    }
+
+    if (e.shiftKey) return;
+
+    if (/^[1-9]$/.test(e.key)) {
+      const page = document.querySelectorAll<HTMLAnchorElement>("[data-key-page]")[
+        Number(e.key) - 1
+      ];
+      if (!page) return;
+      e.preventDefault();
+      keyboarding();
+      const trim = (path: string) => path.replace(/\/$/, "") || "/";
+      if (trim(page.pathname) !== trim(location.pathname)) page.click();
       return;
     }
 
@@ -30,6 +92,7 @@
       const list = items();
       if (!list.length) return;
       e.preventDefault();
+      keyboarding();
       const at = list.indexOf(document.activeElement as HTMLElement);
       const next =
         at === -1
@@ -47,6 +110,7 @@
         const tab = tabs[at + horizontal[e.key]];
         if (!tab) return;
         e.preventDefault();
+        keyboarding();
         (document.activeElement as HTMLElement | null)?.blur();
         tab.click();
         return;
@@ -55,6 +119,7 @@
         const back = document.querySelector<HTMLElement>("[data-key-back]");
         if (back) {
           e.preventDefault();
+          keyboarding();
           back.click();
         }
       }

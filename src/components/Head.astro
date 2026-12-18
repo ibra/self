@@ -93,6 +93,9 @@ const person = {
         theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
       document.documentElement.dataset.theme = theme;
+      try {
+        if (sessionStorage.getItem("kbd")) document.documentElement.classList.add("kbd");
+      } catch (e) {}
       document
         .querySelector('meta[name="theme-color"]')
         .setAttribute("content", colors[theme]);

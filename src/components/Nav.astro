@@ -3,44 +3,39 @@ import ThemeToggle from "@components/ThemeToggle.astro";
 
 const pathname = Astro.url.pathname;
 const currentPath = pathname.slice(1).replace("/", "");
+
+const links = [
+  { href: "/", label: "home", delay: 200, active: currentPath === "" },
+  { href: "/work", label: "work", delay: 250, active: currentPath === "work" },
+  { href: "/notes", label: "notes", delay: 350, active: currentPath.startsWith("notes") },
+  { href: "/poetry", label: "poetry", delay: 450, active: currentPath.startsWith("poetry") },
+  { href: "/self", label: "self", delay: 550, active: currentPath === "self" },
+];
 ---
 
 <nav class="site-nav flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-5">
   <div class="flex items-center text-body antialiased text-base">
-    <a
-      href="/"
-      class={`animate-fade stagger-200 ${
-        currentPath === "" ? "text-accent" : ""
-      }`}>home</a
-    >
-    <span aria-hidden="true" class="animate-fade stagger-200"></span>
-    <a
-      href="/work"
-      class={`animate-fade stagger-250 ${
-        currentPath === "work" ? "text-accent" : ""
-      }`}>work</a
-    >
-    <span aria-hidden="true" class="animate-fade stagger-300"></span>
-    <a
-      href="/notes"
-      class={`animate-fade stagger-350 ${
-        currentPath.startsWith("notes") ? "text-accent" : ""
-      }`}>notes</a
-    >
-    <span aria-hidden="true" class="animate-fade stagger-400"></span>
-    <a
-      href="/poetry"
-      class={`animate-fade stagger-450 ${
-        currentPath.startsWith("poetry") ? "text-accent" : ""
-      }`}>poetry</a
-    >
-    <span aria-hidden="true" class="animate-fade stagger-500"></span>
-    <a
-      href="/self"
-      class={`animate-fade stagger-550 ${
-        currentPath === "self" ? "text-accent" : ""
-      }`}>self</a
-    >
+    {
+      links.map((link, i) => (
+        <>
+          {i > 0 && (
+            <span aria-hidden="true" class={`animate-fade stagger-${link.delay - 50}`} />
+          )}
+          <a
+            href={link.href}
+            data-key-page
+            aria-keyshortcuts={String(i + 1)}
+            aria-current={link.active ? "page" : undefined}
+            class={`relative animate-fade stagger-${link.delay} ${
+              link.active ? "text-accent" : ""
+            }`}
+          >
+            {link.label}
+            <span class="key-hint" aria-hidden="true">{i + 1}</span>
+          </a>
+        </>
+      ))
+    }
   </div>
   <ThemeToggle />
 </nav>
