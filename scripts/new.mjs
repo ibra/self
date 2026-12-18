@@ -6,7 +6,7 @@ const [kind, title, ...rest] = process.argv.slice(2);
 
 if (!["poem", "note", "review"].includes(kind) || !title) {
   console.error('usage: npm run new <poem|note> "title" [tags...]');
-  console.error('       npm run new review "title" [rating] [year]');
+  console.error('       npm run new review "title" "film" [rating] [year]');
   process.exit(1);
 }
 
@@ -31,7 +31,7 @@ if (existsSync(path)) {
   process.exit(1);
 }
 
-const [rating, released] = rest;
+const [name, rating, released] = rest;
 
 const frontmatter =
   kind === "review"
@@ -41,6 +41,7 @@ const frontmatter =
         `tags: ["reviews"]`,
         "review:",
         "  kind: film",
+        ...(name ? [`  name: ${JSON.stringify(name)}`] : []),
         ...(released ? [`  year: ${released}`] : []),
         ...(rating ? [`  rating: ${rating}`] : []),
       ]
