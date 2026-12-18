@@ -80,10 +80,14 @@ const person = {
   <meta name="theme-color" content="#141414" />
   <script is:inline>
     (() => {
-      const colors = { light: "#ebe3d3", dark: "#141414", noise: "#e65c1e" };
+      const colors = { light: "#ebe3d3", dark: "#141414", hishamian: "#e65c1e" };
       let theme;
       try {
         theme = localStorage.getItem("theme");
+        if (theme === "noise") {
+          theme = "hishamian";
+          localStorage.setItem("theme", theme);
+        }
       } catch (e) {}
       if (!(theme in colors)) {
         theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
